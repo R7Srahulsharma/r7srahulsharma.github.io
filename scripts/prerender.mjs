@@ -1,0 +1,3 @@
+import {createServer} from 'vite'; import {renderToString} from 'react-dom/server';import React from 'react';import fs from 'node:fs/promises';
+const server=await createServer({server:{middlewareMode:true},optimizeDeps:{noDiscovery:true,include:[]},appType:'custom'});
+try {const {default:App}=await server.ssrLoadModule('/src/App.jsx');const html=renderToString(React.createElement(App));const path='dist/index.html';const base=await fs.readFile(path,'utf8');if(!base.includes('<div id="root"></div>'))throw Error('Missing prerender mount');await fs.writeFile(path,base.replace('<div id="root"></div>', '<div id="root">'+html+'</div>'));console.log('Prerendered HTML:',html.length,'characters');} finally {await server.close()}
