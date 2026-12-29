@@ -22,7 +22,7 @@ export const projects = [
     ],
     url: 'https://r7srahulsharma.github.io/R7S-DockStudio/',
     linkLabel: 'Visit app website',
-    graphic: 'rdkit'
+    graphic: 'dockstudio'
   },
   {
     type: 'Molecular dynamics',
