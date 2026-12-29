@@ -1,4 +1,3 @@
-
 import React,{useState,useEffect,useRef,lazy,Suspense} from 'react';
 import {Atom,Menu,X,Sun,Moon,Download,Mail,Github,Linkedin,ExternalLink,BookOpen,GraduationCap,Award,ArrowUpRight,Network,FlaskConical,Orbit,Code2,Layers3,Microscope,Activity,RotateCcw,Play,Pause,Target,Dna,Clipboard,Check,ChevronRight,Move,ScanLine,FileUp} from 'lucide-react';
 import {links,projects,skills,workflow} from './data';
@@ -521,7 +520,6 @@ function App(){
      </span>
 
      <h3>From ligand design to molecular dynamics</h3>
-
      <p>
       Six curcumin derivatives were designed and investigated
       against proteins associated with breast cancer using DFT,
@@ -595,13 +593,11 @@ function App(){
      <div className="viewer-footer">
 
       <span>RCSB PDB · X-ray diffraction · 1.10 Å</span>
-
       <External href={links.pdb} className="text-link">
        PDB entry <ExternalLink size={14}/>
       </External>
 
      </div>
-
     </div>
    </div>
   </div>
@@ -765,11 +761,8 @@ function App(){
      </div>
 
      <div className="project-body">
-
       <span className="project-category">{p.type}</span>
-
       <h3>{p.title}</h3>
-
       <p>{p.description}</p>
 
       <Tags items={p.tools}/>
@@ -786,7 +779,6 @@ function App(){
        <ExternalLink size={15}/>
 
       </External>
-
      </div>
     </article>
 
@@ -815,15 +807,12 @@ function App(){
     return <article className="glass skill-card reveal" key={s.title}>
 
      <span className="skill-icon"><Icon size={24}/></span>
-
      <h3>{s.title}</h3>
-
      <p>{s.description}</p>
 
      <Tags items={s.tools}/>
 
     </article>
-
    })}
 
   </div>
@@ -973,26 +962,62 @@ function ViewerPlaceholder(){
 
 function ProjectArt({type}){
 
- return type==='md'?
+ /* R7S DockStudio custom banner */
 
-  <div className="project-viz">
+ if(type==='dockstudio'){
+
+  return (
    <img
-    src={A+'protein-render.png'}
-    alt="6ESM structure illustration with crystallographic ligand"
+    src={A+'dockstudio-banner.png'}
+    alt="Conceptual protein-ligand molecular docking illustration with a docking search box"
+    loading="lazy"
+    style={{
+     position:'absolute',
+     inset:0,
+     width:'100%',
+     height:'100%',
+     objectFit:'cover',
+     objectPosition:'center',
+     zIndex:0
+    }}
    />
-  </div>
+  );
 
-  :type==='dft'?
+ }
 
-  <div className="orbital-graphic" aria-hidden="true">
-   <span/>
-   <span/>
-   <span/>
-   <i/>
-  </div>
+ /* Molecular Dynamics graphic */
 
-  :
+ if(type==='md'){
 
+  return (
+   <div className="project-viz">
+    <img
+     src={A+'protein-render.png'}
+     alt="6ESM structure illustration with crystallographic ligand"
+    />
+   </div>
+  );
+
+ }
+
+ /* Quantum Chemistry graphic */
+
+ if(type==='dft'){
+
+  return (
+   <div className="orbital-graphic" aria-hidden="true">
+    <span/>
+    <span/>
+    <span/>
+    <i/>
+   </div>
+  );
+
+ }
+
+ /* RDKit Cheminformatics graphic */
+
+ return (
   <div className="network-graphic" aria-hidden="true">
    <div className="hex h1"/>
    <div className="hex h2"/>
@@ -1003,6 +1028,8 @@ function ProjectArt({type}){
    <b className="point p3"/>
    <b className="point p4"/>
   </div>
+ );
+
 }
 
 export default App;
